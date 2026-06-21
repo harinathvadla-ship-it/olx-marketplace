@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OLX - Buy & Sell Online</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ffd700;
+            --primary-dark: #e6c200;
+            --secondary: #002f34;
+            --secondary-light: #003d48;
+            --accent: #ff5722;
+            --background: #ffffff;
+            --surface: #f5f5f5;
+            --border: #e0e0e0;
+            --text-primary: #002f34;
+            --text-secondary: #666666;
+            --text-light: #999999;
+            --success: #4caf50;
+            --danger: #f44336;
+            --warning: #ff9800;
+            --info: #2196f3;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--surface);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--background);
+            border-bottom: 2px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+            color: var(--text-primary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex: 1;
+            margin: 0 20px;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            display: flex;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .search-bar input {
+            flex: 1;
+            border: none;
+            padding: 10px 12px;
+            background: transparent;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .search-bar button {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--text-primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary-light);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-ghost:hover {
+            background: var(--surface);
+        }
+
+        .user-menu {
+            position: relative;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            min-width: 180px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: none;
+            margin-top: 8px;
+            z-index: 1000;
+        }
+
+        .dropdown-menu.active {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 12px 16px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            color: var(--text-primary);
+            font-size: 14px;
+            transition: background 0.2s ease;
+        }
+
+        .dropdown-item:hover {
+            background: var(--surface);
+        }
+
+        .dropdown-item.logout {
+            border-top: 1px solid var(--border);
+            color: var(--danger);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .categories-section {
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .categories-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 12px;
+        }
+
+        .category-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .category-card:hover {
+            background: var(--primary);
+            border-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .category-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .category-name {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .category-count {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 12px 16px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tab.active {
+            color: var(--secondary);
+            border-bottom-color: var(--primary);
+        }
+
+        .browse-section {
+            display: none;
+        }
+
+        .browse-section.active {
+            display: block;
+        }
+
+        .filters-sidebar {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 20px;
+        }
+
+        .filter-panel {
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .filter-title {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .filter-group {
+            margin-bottom: 16px;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .filter-option input {
+            margin-right: 8px;
+            cursor: pointer;
+        }
+
+        .filter-option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 14px;
+        }
+
+        .listings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .listing-card {
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .listing-card:hover {
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            transform: translateY(-4px);
+        }
+
+        .listing-image {
+            width: 100%;
+            height: 160px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .listing-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .favorite-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(255,255,255,0.95);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.2s ease;
+        }
+
+        .favorite-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        .favorite-btn.favorited {
+            color: var(--accent);
+        }
+
+        .listing-content {
+            padding: 12px;
+        }
+
+        .listing-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            font-size: 14px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .listing-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .listing-meta {
+            font-size: 12px;
+            color: var(--text-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .listing-location {
+            display: flex;
+            gap: 4px;
+        }
+
+        .seller-rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+        }
+
+        .star {
+            color: var(--warning);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--background);
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255,215,0,0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .listing-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            background: var(--background);
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .listing-images-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .listing-main-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            overflow: hidden;
+        }
+
+        .listing-main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .seller-info {
+            background: var(--surface);
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .seller-info h3 {
+            margin-bottom: 8px;
+        }
+
+        .seller-details {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .seller-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            color: var(--text-primary);
+        }
+
+        .seller-meta {
+            flex: 1;
+        }
+
+        .seller-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .seller-stats {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .contact-buttons button {
+            flex: 1;
+        }
+
+        .listing-info h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .listing-info .price {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        .listing-description {
+            margin-top: 16px;
+        }
+
+        .listing-description h3 {
+            margin-bottom: 8px;
+        }
+
+        .listing-description p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .spec-item {
+            display: flex;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .spec-label {
+            font-weight: 500;
+            min-width: 150px;
+            color: var(--text-primary);
+        }
+
+        .spec-value {
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .filters-sidebar {
+                grid-template-columns: 1fr;
+            }
+            .listings-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
+            .listing-detail {
+                grid-template-columns: 1fr;
+            }
+            .categories-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            }
+        }
+
+        .no-listings {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-light);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <a href="#" class="logo" onclick="location.reload()">
+                <div class="logo-icon">OLX</div>
+                <span>OLX</span>
+            </a>
+            <div class="header-actions">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search listings...">
+                    <button onclick="searchListings()">Search</button>
+                </div>
+            </div>
+            <div class="header-buttons">
+                <button class="btn btn-primary" onclick="openPostModal()">+ Post Ad</button>
+                <div class="user-menu">
+                    <div class="user-avatar" id="userAvatar" onclick="toggleUserMenu()">U</div>
+                    <div class="dropdown-menu" id="userMenu">
+                        <button class="dropdown-item" onclick="viewProfile()">My Profile</button>
+                        <button class="dropdown-item" onclick="showSection('my-listings')">My Listings</button>
+                        <button class="dropdown-item" onclick="showSection('favorites')">Favorites</button>
+                        <button class="dropdown-item" onclick="showSection('messages')">Messages</button>
+                        <button class="dropdown-item logout" onclick="logout()">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Categories Section -->
+        <div id="categoriesSection" class="categories-section">
+            <div class="categories-title">Browse Categories</div>
+            <div class="categories-grid" id="categoriesGrid"></div>
+        </div>
+
+        <!-- Browse Section -->
+        <div id="browseSection" class="browse-section active">
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="showSection('browse')">Browse All</button>
+                <button class="nav-tab" onclick="showSection('favorites')">❤ Favorites</button>
+                <button class="nav-tab" onclick="showSection('my-listings')">📋 My Listings</button>
+                <button class="nav-tab" onclick="showSection('messages')">💬 Messages</button>
+            </div>
+
+            <div class="filters-sidebar">
+                <div class="filter-panel">
+                    <div class="filter-title">Category</div>
+                    <div class="filter-group" id="categoryFilters"></div>
+                    
+                    <div class="filter-title" style="margin-top: 16px;">Condition</div>
+                    <div class="filter-group">
+                        <div class="filter-option">
+                            <input type="checkbox" id="newCondition" onchange="filterListings()">
+                            <label for="newCondition">New</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="likeNewCondition" onchange="filterListings()">
+                            <label for="likeNewCondition">Like New</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="usedCondition" onchange="filterListings()">
+                            <label for="usedCondition">Used</label>
+                        </div>
+                    </div>
+
+                    <div class="filter-title" style="margin-top: 16px;">Price Range</div>
+                    <div class="filter-group">
+                        <input type="number" id="minPrice" placeholder="Min" style="margin-bottom: 8px;">
+                        <input type="number" id="maxPrice" placeholder="Max" onchange="filterListings()">
+                    </div>
+                </div>
+
+                <div>
+                    <div class="listings-grid" id="listingsGrid"></div>
+                    <div class="no-listings" id="noListings" style="display: none;">No listings found</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Favorites Section -->
+        <div id="favoritesSection" class="browse-section">
+            <h2>My Favorites</h2>
+            <div class="listings-grid" id="favoritesGrid"></div>
+            <div class="no-listings" id="noFavorites" style="display: none;">No favorite listings yet</div>
+        </div>
+
+        <!-- My Listings Section -->
+        <div id="myListingsSection" class="browse-section">
+            <h2>My Listings</h2>
+            <div class="listings-grid" id="myListingsGrid"></div>
+            <div class="no-listings" id="noMyListings" style="display: none;">You haven't posted any listings yet</div>
+        </div>
+
+        <!-- Messages Section -->
+        <div id="messagesSection" class="browse-section">
+            <h2>Messages</h2>
+            <div style="background: white; padding: 20px; border-radius: 8px;">
+                <p>No messages yet. Message sellers about their listings!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Listing Detail Modal -->
+    <div id="listingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Listing Details</h2>
+                <button class="close-btn" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body" id="listingDetailContent"></div>
+        </div>
+    </div>
+
+    <!-- Post Listing Modal -->
+    <div id="postModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Post New Ad</h2>
+                <button class="close-btn" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="postCategory">
+                        <option value="">Select Category</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="postTitle" placeholder="Item title">
+                </div>
+                <div class="form-group">
+                    <label>Price</label>
+                    <input type="number" id="postPrice" placeholder="Price">
+                </div>
+                <div class="form-group">
+                    <label>Condition</label>
+                    <select id="postCondition">
+                        <option value="new">New</option>
+                        <option value="like-new">Like New</option>
+                        <option value="used">Used</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" id="postLocation" placeholder="City, Area">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="postDescription" placeholder="Describe your item..."></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="postListing()" style="width: 100%;">Post Ad</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Categories
+        const categories = [
+            { id: 'mobiles', name: 'Mobiles', icon: '📱', count: 0 },
+            { id: 'electronics', name: 'Electronics', icon: '💻', count: 0 },
+            { id: 'vehicles', name: 'Vehicles', icon: '🚗', count: 0 },
+            { id: 'flats', name: 'Flats & Houses', icon: '🏠', count: 0 },
+            { id: 'furniture', name: 'Furniture', icon: '🛋️', count: 0 },
+            { id: 'books', name: 'Books', icon: '📚', count: 0 },
+            { id: 'fashion', name: 'Fashion', icon: '👗', count: 0 },
+            { id: 'sports', name: 'Sports', icon: '⚽', count: 0 },
+            { id: 'services', name: 'Services', icon: '🔧', count: 0 },
+            { id: 'toys', name: 'Toys & Games', icon: '🎮', count: 0 }
+        ];
+
+        // Sample Listings
+        const sampleListings = [
+            // Mobiles
+            { id: 1, title: 'iPhone 13 Pro - Like New', price: 45000, category: 'mobiles', condition: 'like-new', location: 'Karachi', seller: 'Ahmed', rating: 4.8, reviews: 24, description: 'Perfect condition, box & accessories included', icon: '📱' },
+            { id: 2, title: 'Samsung Galaxy S21 Ultra', price: 52000, category: 'mobiles', condition: 'used', location: 'Lahore', seller: 'Fatima', rating: 4.5, reviews: 18, description: 'Well maintained, original charger included', icon: '📱' },
+            { id: 3, title: 'Poco X3 Pro - New', price: 28000, category: 'mobiles', condition: 'new', location: 'Islamabad', seller: 'Ali', rating: 4.9, reviews: 35, description: 'Sealed box, warranty card included', icon: '📱' },
+            
+            // Electronics
+            { id: 4, title: 'MacBook Air M1 2021', price: 95000, category: 'electronics', condition: 'like-new', location: 'Karachi', seller: 'Hassan', rating: 4.7, reviews: 12, description: '256GB SSD, 8GB RAM, perfect condition', icon: '💻' },
+            { id: 5, title: 'Dell Gaming Laptop', price: 65000, category: 'electronics', condition: 'used', location: 'Lahore', seller: 'Ayesha', rating: 4.6, reviews: 8, description: 'GTX 1650, runs all games smoothly', icon: '💻' },
+            { id: 6, title: 'Sony 4K Smart TV 55"', price: 45000, category: 'electronics', condition: 'used', location: 'Multan', seller: 'Muhammad', rating: 4.4, reviews: 6, description: 'Perfect picture quality, remote included', icon: '📺' },
+            
+            // Vehicles
+            { id: 7, title: 'Toyota Corolla 2015', price: 1200000, category: 'vehicles', condition: 'used', location: 'Karachi', seller: 'Imran', rating: 4.8, reviews: 42, description: 'Well maintained, genuine parts only', icon: '🚗' },
+            { id: 8, title: 'Honda City 2018', price: 1450000, category: 'vehicles', condition: 'used', location: 'Lahore', seller: 'Zainab', rating: 4.7, reviews: 28, description: 'Full service record, accident free', icon: '🚗' },
+            { id: 9, title: 'Motorcycle - Hero 150cc', price: 120000, category: 'vehicles', condition: 'used', location: 'Islamabad', seller: 'Bilal', rating: 4.9, reviews: 19, description: 'Recently serviced, new tyres', icon: '🏍️' },
+            
+            // Flats
+            { id: 10, title: '2 Bedroom Apartment - Clifton', price: 8500000, category: 'flats', condition: 'new', location: 'Karachi', seller: 'Real Estate Co', rating: 4.6, reviews: 15, description: 'Modern amenities, 24/7 security, gym included', icon: '🏠' },
+            { id: 11, title: '3 BHK Flat - DHA Phase 5', price: 12000000, category: 'flats', condition: 'like-new', location: 'Lahore', seller: 'Property Plus', rating: 4.8, reviews: 22, description: 'Corner plot, swimming pool, near market', icon: '🏠' },
+            { id: 12, title: 'Studio Apartment - F-11', price: 4500000, category: 'flats', condition: 'used', location: 'Islamabad', seller: 'Home Solutions', rating: 4.5, reviews: 11, description: 'Furnished, parking space included', icon: '🏠' },
+            
+            // Furniture
+            { id: 13, title: 'Wooden Sofa Set - 5 Seater', price: 35000, category: 'furniture', condition: 'like-new', location: 'Karachi', seller: 'Furniture Hub', rating: 4.7, reviews: 9, description: 'Very comfortable, excellent condition', icon: '🛋️' },
+            { id: 14, title: 'Dining Table with 6 Chairs', price: 22000, category: 'furniture', condition: 'used', location: 'Lahore', seller: 'Home Decor', rating: 4.4, reviews: 5, description: 'Solid wood, good condition', icon: '🍽️' },
+            { id: 15, title: 'King Size Bed with Mattress', price: 28000, category: 'furniture', condition: 'like-new', location: 'Multan', seller: 'Comfort Beds', rating: 4.6, reviews: 13, description: 'Orthopedic mattress, barely used', icon: '🛏️' },
+            
+            // Books
+            { id: 16, title: 'Harry Potter Complete Collection', price: 5000, category: 'books', condition: 'like-new', location: 'Karachi', seller: 'Book Lover', rating: 4.9, reviews: 8, description: 'All 7 books in perfect condition', icon: '📚' },
+            { id: 17, title: 'Engineering Textbooks Bundle', price: 3000, category: 'books', condition: 'used', location: 'Lahore', seller: 'Student', rating: 4.5, reviews: 3, description: 'Math, Physics, Chemistry texts', icon: '📚' },
+            
+            // Fashion
+            { id: 18, title: 'Designer Kurta Set', price: 2500, category: 'fashion', condition: 'like-new', location: 'Karachi', seller: 'Fashion World', rating: 4.8, reviews: 14, description: 'Embroidered, perfect for events', icon: '👗' },
+            { id: 19, title: 'Branded Jeans - Original', price: 1800, category: 'fashion', condition: 'new', location: 'Lahore', seller: 'Style Store', rating: 4.7, reviews: 11, description: 'Levi\'s original, size 32', icon: '👖' },
+            
+            // Sports
+            { id: 20, title: 'Cricket Bat - English Willow', price: 8000, category: 'sports', condition: 'like-new', location: 'Islamabad', seller: 'Sports Pro', rating: 4.6, reviews: 7, description: 'Professional grade, hardly used', icon: '⚽' },
+            { id: 21, title: 'Gym Equipment Set', price: 12000, category: 'sports', condition: 'used', location: 'Karachi', seller: 'Fitness Zone', rating: 4.4, reviews: 4, description: 'Dumbbells, resistance bands, yoga mat', icon: '🏋️' },
+            
+            // Services
+            { id: 22, title: 'Web Development Services', price: 15000, category: 'services', condition: 'new', location: 'Lahore', seller: 'Tech Studio', rating: 4.9, reviews: 31, description: 'Professional website design & development', icon: '💼' },
+            { id: 23, title: 'Home Tuition - Math & Science', price: 5000, category: 'services', condition: 'new', location: 'Karachi', seller: 'Tutor Plus', rating: 4.8, reviews: 22, description: 'Experienced teacher, all levels', icon: '📖' },
+            
+            // Toys
+            { id: 24, title: 'LEGO Sets Bundle', price: 3500, category: 'toys', condition: 'like-new', location: 'Lahore', seller: 'Toys Paradise', rating: 4.7, reviews: 6, description: 'Multiple sets, all pieces included', icon: '🎮' }
+        ];
+
+        let currentUser = null;
+        let listings = [];
+        let favorites = [];
+
+        // Initialize
+        window.addEventListener('load', () => {
+            initializeApp();
+            renderCategories();
+            renderListings();
+            loadFromStorage();
+        });
+
+        function initializeApp() {
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const lastUser = localStorage.getItem('lastUser');
+            
+            if (lastUser && users.find(u => u.email === lastUser)) {
+                currentUser = users.find(u => u.email === lastUser);
+                updateUserUI();
+            } else {
+                showLoginModal();
+            }
+
+            listings = JSON.parse(localStorage.getItem('listings')) || [...sampleListings];
+            favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+        }
+
+        function renderCategories() {
+            const grid = document.getElementById('categoriesGrid');
+            const filterPanel = document.getElementById('categoryFilters');
+            
+            grid.innerHTML = categories.map(cat => `
+                <div class="category-card" onclick="filterByCategory('${cat.id}')">
+                    <span class="category-icon">${cat.icon}</span>
+                    <div class="category-name">${cat.name}</div>
+                    <div class="category-count">${listings.filter(l => l.category === cat.id).length}</div>
+                </div>
+            `).join('');
+
+            filterPanel.innerHTML = categories.map(cat => `
+                <div class="filter-option">
+                    <input type="checkbox" id="cat-${cat.id}" onchange="filterListings()">
+                    <label for="cat-${cat.id}">${cat.name}</label>
+                </div>
+            `).join('');
+
+            // Populate post category select
+            const postCategory = document.getElementById('postCategory');
+            postCategory.innerHTML = '<option value="">Select Category</option>' + 
+                categories.map(cat => `<option value="${cat.id}">${cat.name}</option>`).join('');
+        }
+
+        function renderListings(listingsToShow = listings) {
+            const grid = document.getElementById('listingsGrid');
+            
+            if (listingsToShow.length === 0) {
+                grid.style.display = 'none';
+                document.getElementById('noListings').style.display = 'block';
+                return;
+            }
+
+            grid.style.display = 'grid';
+            document.getElementById('noListings').style.display = 'none';
+            
+            grid.innerHTML = listingsToShow.map(listing => `
+                <div class="listing-card" onclick="viewListing(${listing.id})">
+                    <div class="listing-image">
+                        <span>${listing.icon}</span>
+                        <button class="favorite-btn ${favorites.includes(listing.id) ? 'favorited' : ''}" 
+                                onclick="event.stopPropagation(); toggleFavorite(${listing.id})">
+                            ${favorites.includes(listing.id) ? '❤️' : '🤍'}
+                        </button>
+                    </div>
+                    <div class="listing-content">
+                        <div class="listing-title">${listing.title}</div>
+                        <div class="listing-price">Rs ${listing.price.toLocaleString()}</div>
+                        <div class="listing-meta">
+                            <div class="listing-location">📍 ${listing.location}</div>
+                            <div class="seller-rating">⭐ ${listing.rating}</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterByCategory(categoryId) {
+            document.querySelectorAll('#categoryFilters input').forEach(input => input.checked = false);
+            document.getElementById(`cat-${categoryId}`).checked = true;
+            filterListings();
+        }
+
+        function filterListings() {
+            const selectedCategories = Array.from(document.querySelectorAll('#categoryFilters input:checked')).map(i => i.id.replace('cat-', ''));
+            const conditions = [];
+            if (document.getElementById('newCondition').checked) conditions.push('new');
+            if (document.getElementById('likeNewCondition').checked) conditions.push('like-new');
+            if (document.getElementById('usedCondition').checked) conditions.push('used');
+            
+            const minPrice = parseInt(document.getElementById('minPrice').value) || 0;
+            const maxPrice = parseInt(document.getElementById('maxPrice').value) || Infinity;
+
+            let filtered = listings.filter(l => {
+                const categoryMatch = selectedCategories.length === 0 || selectedCategories.includes(l.category);
+                const conditionMatch = conditions.length === 0 || conditions.includes(l.condition);
+                const priceMatch = l.price >= minPrice && l.price <= maxPrice;
+                return categoryMatch && conditionMatch && priceMatch;
+            });
+
+            renderListings(filtered);
+        }
+
+        function searchListings() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = listings.filter(l => 
+                l.title.toLowerCase().includes(searchTerm) ||
+                l.description.toLowerCase().includes(searchTerm) ||
+                l.location.toLowerCase().includes(searchTerm)
+            );
+            renderListings(filtered);
+        }
+
+        function viewListing(id) {
+            const listing = listings.find(l => l.id === id);
+            if (!listing) return;
+
+            const detailContent = document.getElementById('listingDetailContent');
+            detailContent.innerHTML = `
+                <div class="listing-detail">
+                    <div class="listing-images-container">
+                        <div class="listing-main-image">${listing.icon}</div>
+                    </div>
+                    <div class="listing-info">
+                        <h1>${listing.title}</h1>
+                        <div class="price">Rs ${listing.price.toLocaleString()}</div>
+                        
+                        <div class="seller-info">
+                            <h3>Seller Information</h3>
+                            <div class="seller-details">
+                                <div class="seller-avatar">${listing.seller[0]}</div>
+                                <div class="seller-meta">
+                                    <div class="seller-name">${listing.seller}</div>
+                                    <div class="seller-stats">⭐ ${listing.rating} (${listing.reviews} reviews)</div>
+                                </div>
+                            </div>
+                            <div class="contact-buttons">
+                                <button class="btn btn-primary">Chat Seller</button>
+                                <button class="btn btn-secondary">Call Seller</button>
+                            </div>
+                        </div>
+
+                        <div class="listing-description">
+                            <h3>Description</h3>
+                            <p>${listing.description}</p>
+                        </div>
+
+                        <div class="listing-description">
+                            <h3>Details</h3>
+                            <div class="spec-item">
+                                <span class="spec-label">Location</span>
+                                <span class="spec-value">${listing.location}</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Condition</span>
+                                <span class="spec-value">${listing.condition}</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Category</span>
+                                <span class="spec-value">${categories.find(c => c.id === listing.category).name}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('listingModal').classList.add('active');
+        }
+
+        function toggleFavorite(id) {
+            const index = favorites.indexOf(id);
+            if (index > -1) {
+                favorites.splice(index, 1);
+            } else {
+                favorites.push(id);
+            }
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            renderListings();
+        }
+
+        function openPostModal() {
+            if (!currentUser) {
+                alert('Please login first');
+                return;
+            }
+            document.getElementById('postModal').classList.add('active');
+        }
+
+        function postListing() {
+            const title = document.getElementById('postTitle').value;
+            const price = parseInt(document.getElementById('postPrice').value);
+            const category = document.getElementById('postCategory').value;
+            const condition = document.getElementById('postCondition').value;
+            const location = document.getElementById('postLocation').value;
+            const description = document.getElementById('postDescription').value;
+
+            if (!title || !price || !category || !location || !description) {
+                alert('Please fill all fields');
+                return;
+            }
+
+            const newListing = {
+                id: Math.max(...listings.map(l => l.id)) + 1,
+                title,
+                price,
+                category,
+                condition,
+                location,
+                description,
+                seller: currentUser.name,
+                rating: 5,
+                reviews: 0,
+                icon: categories.find(c => c.id === category)?.icon || '📦'
+            };
+
+            listings.push(newListing);
+            localStorage.setItem('listings', JSON.stringify(listings));
+            closeModal();
+            renderCategories();
+            renderListings();
+            alert('Listing posted successfully!');
+        }
+
+        function showSection(section) {
+            document.querySelectorAll('.browse-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            
+            if (section === 'browse') {
+                document.getElementById('browseSection').classList.add('active');
+                event.target.classList.add('active');
+                filterListings();
+            } else if (section === 'favorites') {
+                document.getElementById('favoritesSection').classList.add('active');
+                event.target.classList.add('active');
+                const favListings = listings.filter(l => favorites.includes(l.id));
+                const grid = document.getElementById('favoritesGrid');
+                if (favListings.length === 0) {
+                    grid.style.display = 'none';
+                    document.getElementById('noFavorites').style.display = 'block';
+                } else {
+                    grid.style.display = 'grid';
+                    document.getElementById('noFavorites').style.display = 'none';
+                    grid.innerHTML = favListings.map(listing => `
+                        <div class="listing-card" onclick="viewListing(${listing.id})">
+                            <div class="listing-image">
+                                <span>${listing.icon}</span>
+                                <button class="favorite-btn favorited" onclick="event.stopPropagation(); toggleFavorite(${listing.id})">❤️</button>
+                            </div>
+                            <div class="listing-content">
+                                <div class="listing-title">${listing.title}</div>
+                                <div class="listing-price">Rs ${listing.price.toLocaleString()}</div>
+                                <div class="listing-meta">
+                                    <div class="listing-location">📍 ${listing.location}</div>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            } else if (section === 'my-listings') {
+                document.getElementById('myListingsSection').classList.add('active');
+                event.target.classList.add('active');
+                const myListings = listings.filter(l => l.seller === currentUser?.name);
+                const grid = document.getElementById('myListingsGrid');
+                if (myListings.length === 0) {
+                    grid.style.display = 'none';
+                    document.getElementById('noMyListings').style.display = 'block';
+                } else {
+                    grid.style.display = 'grid';
+                    document.getElementById('noMyListings').style.display = 'none';
+                    grid.innerHTML = myListings.map(listing => `
+                        <div class="listing-card" onclick="viewListing(${listing.id})">
+                            <div class="listing-image">${listing.icon}</div>
+                            <div class="listing-content">
+                                <div class="listing-title">${listing.title}</div>
+                                <div class="listing-price">Rs ${listing.price.toLocaleString()}</div>
+                                <div class="listing-meta">
+                                    <div class="listing-location">📍 ${listing.location}</div>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            } else if (section === 'messages') {
+                document.getElementById('messagesSection').classList.add('active');
+                event.target.classList.add('active');
+            }
+        }
+
+        function closeModal() {
+            document.querySelectorAll('.modal').forEach(m => m.classList.remove('active'));
+            document.getElementById('postTitle').value = '';
+            document.getElementById('postPrice').value = '';
+            document.getElementById('postCategory').value = '';
+            document.getElementById('postLocation').value = '';
+            document.getElementById('postDescription').value = '';
+        }
+
+        function toggleUserMenu() {
+            document.getElementById('userMenu').classList.toggle('active');
+        }
+
+        function updateUserUI() {
+            if (currentUser) {
+                document.getElementById('userAvatar').textContent = currentUser.name[0].toUpperCase();
+            }
+        }
+
+        function showLoginModal() {
+            const email = prompt('Email:');
+            const password = prompt('Password:');
+            
+            if (!email || !password) {
+                const name = prompt('Name:');
+                if (!name) return;
+                
+                const users = JSON.parse(localStorage.getItem('users')) || [];
+                currentUser = { name, email: email || 'user@example.com', password };
+                users.push(currentUser);
+                localStorage.setItem('users', JSON.stringify(users));
+                localStorage.setItem('lastUser', currentUser.email);
+                updateUserUI();
+                initializeApp();
+            } else {
+                const users = JSON.parse(localStorage.getItem('users')) || [];
+                const user = users.find(u => u.email === email && u.password === password);
+                if (user) {
+                    currentUser = user;
+                    localStorage.setItem('lastUser', email);
+                    updateUserUI();
+                    initializeApp();
+                } else {
+                    alert('Invalid credentials');
+                    showLoginModal();
+                }
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('lastUser');
+            currentUser = null;
+            window.location.reload();
+        }
+
+        function viewProfile() {
+            alert(`Name: ${currentUser.name}\nEmail: ${currentUser.email}`);
+        }
+
+        function loadFromStorage() {
+            const savedListings = JSON.parse(localStorage.getItem('listings'));
+            if (savedListings) {
+                listings = savedListings;
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.user-menu')) {
+                document.getElementById('userMenu').classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
